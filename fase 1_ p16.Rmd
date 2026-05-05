@@ -1,0 +1,46 @@
+---
+title: "P16"
+author: "Borja Pantin"
+date: "2026-05-05"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+# Práctica 16
+
+Lo primero que tenemos que hacer es descargar los paquetes que vayamos a utilizar, 
+así como abrir leer y abrir nuestra base de datos.
+
+
+``` {r library, echo = TRUE}
+if (!require(tree)) install.packages("tree")
+library(haven)
+library(ggplot2)
+library(tree)
+library(tidyverse)
+library(knitr)
+library(dplyr)
+library(tufte)
+library(plotly)
+
+pisa <- read_sav("PISA22SP.sav")
+pisa <- na.omit(pisa)  # Eliminar filas con NA
+```
+
+
+Comenzamos haciendo una breve visualización de los datos, un pequeño resumen de 
+los contenidos que nos ofrece cada variable. 
+
+``` {r visualization}
+pisa %>% summarise(
+  mean_mates = mean(mates),
+  mean_lectu = mean(lectu),
+  mean_cienc = mean(cienc),
+  max_hisei = max(hisei)
+)
+head(pisa, 5)
+plot(pisa$lectu, pisa$mates)
+```
